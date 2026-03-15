@@ -1,0 +1,59 @@
+# Basic DCA Strategy
+type Strategy {
+  id: ID!
+  strategyId: String!
+  user: String!
+  tokenIn: String!
+  tokenOut: String!
+  amountPerExecution: BigInt!
+  frequency: BigInt!
+  totalExecutions: BigInt!
+  executionsCompleted: BigInt!
+  totalAmountIn: BigInt!
+  totalAmountOut: BigInt!
+  status: String!
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  completedAt: BigInt
+  cancelledAt: BigInt
+  executions: [Execution!]! @derivedFrom(field: "strategy")
+}
+
+type Execution {
+  id: ID!
+  strategy: Strategy!
+  strategyId: String!
+  user: String!
+  amountIn: BigInt!
+  amountOut: BigInt!
+  executionsLeft: BigInt!
+  executedAt: BigInt!
+  executedAtBlock: BigInt!
+  transactionHash: String!
+}
+
+# User Statistics
+type UserStats {
+  id: ID!
+  user: String!
+  totalStrategies: BigInt!
+  activeStrategies: BigInt!
+  completedStrategies: BigInt!
+  cancelledStrategies: BigInt!
+  totalExecutions: BigInt!
+  totalAmountIn: BigInt!
+  totalAmountOut: BigInt!
+}
+
+# Global Platform Statistics
+type GlobalStats {
+  id: ID!
+  totalStrategies: BigInt!
+  activeStrategies: BigInt!
+  completedStrategies: BigInt!
+  cancelledStrategies: BigInt!
+  totalExecutions: BigInt!
+  totalAmountIn: BigInt!
+  totalAmountOut: BigInt!
+  uniqueUsers: BigInt!
+}
